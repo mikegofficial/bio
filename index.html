@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f2ede3">
     <title>Michael Gnagy — @mikegofficial</title>
 
     <!-- Google tag (gtag.js) -->
@@ -15,18 +17,27 @@
       gtag('config', 'G-DXFE3M341Z');
     </script>
 
-    <!-- Early theme init to match browser preference immediately without FOUC -->
+    <!-- Early theme init to match saved override or system preference without FOUC -->
     <script>
       (function() {
-        var savedTheme = localStorage.getItem('mkg-theme');
+        var savedTheme = null;
+        try { savedTheme = localStorage.getItem('mkg-theme'); } catch (e) {}
+        var metaScheme = document.querySelector('meta[name="color-scheme"]');
+        var metaThemeColor = document.querySelector('meta[name="theme-color"]');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var theme = savedTheme || (prefersDark ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
+        var resolved = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : (prefersDark ? 'dark' : 'light');
+        if (metaScheme) {
+          metaScheme.content = (savedTheme === 'light' || savedTheme === 'dark') ? savedTheme : 'light dark';
+        }
+        if (metaThemeColor) {
+          metaThemeColor.content = resolved === 'dark' ? '#131b1a' : '#f2ede3';
+        }
+        document.documentElement.setAttribute('data-theme', resolved);
       })();
     </script>
-    <meta name="description" content="Product Manager at Google in Austin, TX. Former founder (acquired by Google in 2019). Pickleball, Lake Travis efoiling, '92 VW Golf Country, and Jellybones.">
+    <meta name="description" content="Product Manager at Google in Austin, TX. Former founder (acquired by Google in 2019). Code, pickleball, Lake Travis efoiling, '92 VW Golf Country, and Jellybones.">
     <meta property="og:title" content="Michael Gnagy — @mikegofficial">
-    <meta property="og:description" content="Product Manager at Google in Austin, TX. Former founder, pickleball player, Lake Travis efoiler, and '92 Golf Country enthusiast.">
+    <meta property="og:description" content="Product Manager at Google in Austin, TX. Former founder, builder, pickleball player, Lake Travis efoiler, and '92 Golf Country enthusiast.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://mikegofficial.xyz">
     <meta property="og:image" content="https://0.gravatar.com/avatar/ef48a6fb75f05aeb8b3b414408a5cde7c616324c2dcf5b2f2b37e2cb375dd282?s=256">
@@ -44,6 +55,8 @@
 
     <style>
         :root {
+            color-scheme: light dark;
+
             /* Austin Limestone & 1992 Retro-Tech Palette (Light) */
             --bg-canvas: hsl(38, 35%, 93%);
             --bg-card: hsl(40, 42%, 98%);
@@ -52,14 +65,15 @@
             --bg-link-hover: hsl(40, 60%, 100%);
             
             --text-primary: hsl(160, 18%, 13%);
-            --text-secondary: hsl(160, 10%, 34%);
-            --text-muted: hsl(160, 8%, 48%);
+            --text-secondary: hsl(160, 10%, 32%);
+            --text-muted: hsl(160, 8%, 42%);
             
             /* Nods to Lake Travis Teal, Austin Terracotta, '92 Montana Green & Pickleball Gold */
             --accent-primary: hsl(174, 48%, 26%);     /* Lake Travis / '92 Golf Country Montana Green */
-            --accent-terracotta: hsl(14, 68%, 52%);   /* Austin Sunset Terracotta */
-            --accent-gold: hsl(43, 82%, 48%);         /* Pickleball / Sun Gold */
-            --accent-soft: hsla(174, 48%, 26%, 0.08);
+            --accent-terracotta: hsl(14, 68%, 50%);   /* Austin Sunset Terracotta */
+            --accent-gold: hsl(43, 82%, 46%);         /* Pickleball / Sun Gold */
+            --accent-ink: hsl(160, 18%, 16%);         /* Charcoal / GitHub ink */
+            --accent-soft: hsla(174, 48%, 26%, 0.09);
             
             --border-hairline: hsla(160, 18%, 13%, 0.14);
             --border-strong: hsla(160, 18%, 13%, 0.85);
@@ -76,6 +90,14 @@
             --font-mono: 'IBM Plex Mono', monospace;
         }
 
+        :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+            color-scheme: dark;
+        }
+
+        :root:has(> head > meta[name="color-scheme"][content="light"]) {
+            color-scheme: light;
+        }
+
         [data-theme="dark"] {
             /* Night Drive on Lake Travis Palette (Dark) */
             --bg-canvas: hsl(170, 18%, 9%);
@@ -85,15 +107,16 @@
             --bg-link-hover: hsl(170, 16%, 19%);
             
             --text-primary: hsl(40, 30%, 94%);
-            --text-secondary: hsl(38, 16%, 72%);
-            --text-muted: hsl(38, 10%, 52%);
+            --text-secondary: hsl(38, 16%, 75%);
+            --text-muted: hsl(38, 12%, 58%);
             
             --accent-primary: hsl(168, 55%, 52%);
             --accent-terracotta: hsl(16, 80%, 62%);
             --accent-gold: hsl(45, 90%, 58%);
-            --accent-soft: hsla(168, 55%, 52%, 0.12);
+            --accent-ink: hsl(40, 30%, 90%);
+            --accent-soft: hsla(168, 55%, 52%, 0.14);
             
-            --border-hairline: hsla(40, 30%, 94%, 0.12);
+            --border-hairline: hsla(40, 30%, 94%, 0.13);
             --border-strong: hsla(40, 30%, 94%, 0.32);
             
             --shadow-card: 
@@ -119,6 +142,7 @@
             background-color: var(--bg-canvas);
             color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -140,6 +164,19 @@
             z-index: 0;
         }
 
+        /* Screen-reader only utility */
+        .visually-hidden {
+            position: absolute;
+            clip-path: inset(50%);
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            white-space: nowrap;
+        }
+
         /* Main Field Chassis Card */
         .bio-chassis {
             position: relative;
@@ -153,13 +190,29 @@
             overflow: hidden;
         }
 
+        @media (prefers-reduced-motion: no-preference) {
+            .bio-chassis {
+                animation: chassis-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+            }
+            @keyframes chassis-enter {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
         /* Top Retro-Tech Telemetry Strip */
         .telemetry-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.5rem;
-            padding: 0.7rem 1.15rem;
+            gap: 0.65rem;
+            padding: 0.68rem 1.15rem;
             background-color: var(--bg-surface);
             border-bottom: 1px solid var(--border-hairline);
             font-family: var(--font-mono);
@@ -206,8 +259,9 @@
             font-weight: 500;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            padding: 0.28rem 0.55rem;
-            border-radius: 6px;
+            padding: 0.3rem 0.6rem;
+            min-height: 28px;
+            border-radius: 7px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -215,11 +269,16 @@
             flex-shrink: 0;
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
+            transition: transform 0.12s ease;
         }
 
         .theme-switch:hover {
             border-color: var(--accent-primary);
             color: var(--text-primary);
+        }
+
+        .theme-switch:active {
+            transform: scale(0.96);
         }
 
         .theme-switch:focus-visible {
@@ -233,9 +292,15 @@
             flex-shrink: 0;
         }
 
+        /* CSS-driven theme icon visibility (zero inline-style flicker) */
+        #theme-icon-sun { display: none; }
+        #theme-icon-moon { display: block; }
+        [data-theme="dark"] #theme-icon-sun { display: block; }
+        [data-theme="dark"] #theme-icon-moon { display: none; }
+
         /* Inner Content Container */
         .chassis-body {
-            padding: 2rem 1.75rem 1.75rem;
+            padding: 2rem 1.75rem 1.65rem;
         }
 
         /* Profile Header */
@@ -277,28 +342,67 @@
             letter-spacing: -0.025em;
             line-height: 1.15;
             color: var(--text-primary);
-            margin-bottom: 0.25rem;
+            margin-bottom: 0.3rem;
         }
 
         .profile-handle-row {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.45rem;
         }
 
-        .profile-handle {
+        .profile-handle-btn {
+            appearance: none;
+            background: transparent;
+            border: 1px solid transparent;
             font-family: var(--font-mono);
             font-size: 0.78rem;
             color: var(--accent-primary);
             font-weight: 500;
+            padding: 0.14rem 0.38rem;
+            margin-left: -0.38rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.12s ease;
+        }
+
+        .profile-handle-btn:hover {
+            background-color: var(--accent-soft);
+            border-color: hsla(174, 48%, 35%, 0.25);
+        }
+
+        .profile-handle-btn:active {
+            transform: scale(0.97);
+        }
+
+        .profile-handle-btn:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .profile-handle-btn svg {
+            width: 12px;
+            height: 12px;
+            opacity: 0.65;
+            flex-shrink: 0;
+        }
+
+        .profile-handle-btn:hover svg,
+        .profile-handle-btn.is-copied svg {
+            opacity: 1;
         }
 
         .profile-role-tag {
             font-family: var(--font-mono);
             font-size: 0.68rem;
-            padding: 0.12rem 0.45rem;
-            border-radius: 4px;
+            padding: 0.14rem 0.45rem;
+            border-radius: 5px;
             background-color: var(--accent-soft);
             color: var(--accent-primary);
             font-weight: 500;
@@ -311,7 +415,7 @@
             border: 1px solid var(--border-hairline);
             border-radius: 16px;
             padding: 1.15rem 1.25rem;
-            margin-bottom: 1.6rem;
+            margin-bottom: 1.5rem;
         }
 
         .bio-copy {
@@ -321,43 +425,57 @@
             font-weight: 400;
         }
 
-        /* Interactive Easter-Egg Highlights inside Bio */
+        /* Interactive Easter-Egg Highlights inside Bio (keyboard + touch friendly buttons) */
         .bio-token {
+            appearance: none;
+            background: none;
+            border: 0;
+            font: inherit;
+            text-align: left;
             color: var(--text-primary);
             font-weight: 600;
             text-decoration: underline;
-            text-decoration-color: hsla(174, 48%, 35%, 0.35);
+            text-decoration-color: hsla(174, 48%, 35%, 0.38);
             text-decoration-thickness: 1.5px;
             text-underline-offset: 3px;
-            cursor: default;
-            transition: color 0.15s ease, text-decoration-color 0.15s ease, background-color 0.15s ease;
+            cursor: pointer;
             border-radius: 4px;
             padding: 0 2px;
             margin: 0 -2px;
+            display: inline;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        .bio-token:hover {
+        .bio-token:hover,
+        .bio-token[aria-pressed="true"] {
             color: var(--accent-primary);
             text-decoration-color: var(--accent-terracotta);
             background-color: var(--accent-soft);
         }
 
-        /* Subtle Status Readout Bar under Bio */
+        .bio-token:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+            color: var(--accent-primary);
+            background-color: var(--accent-soft);
+        }
+
+        /* Status Readout Bar under Bio */
         .field-readout {
             margin-top: 0.85rem;
             padding-top: 0.7rem;
             border-top: 1px dashed var(--border-hairline);
             font-family: var(--font-mono);
             font-size: 0.7rem;
+            line-height: 1.45;
             color: var(--text-muted);
-            min-height: 1.3rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            min-height: 1.35rem;
+            overflow-wrap: anywhere;
         }
 
-        #readout-text {
-            transition: opacity 0.15s ease;
+        .field-readout.is-active {
+            color: var(--text-primary);
         }
 
         /* Subtle Section Divider */
@@ -370,9 +488,10 @@
 
         /* Link Buttons List */
         .links-list {
+            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.7rem;
         }
 
         .link-card {
@@ -380,7 +499,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
-            padding: 0.9rem 1.05rem;
+            padding: 0.88rem 1.05rem;
             background-color: var(--bg-link);
             border: 1px solid var(--border-hairline);
             border-radius: 14px;
@@ -389,7 +508,7 @@
             box-shadow: var(--shadow-link);
             touch-action: manipulation;
             -webkit-tap-highlight-color: transparent;
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .link-card:hover {
@@ -400,7 +519,7 @@
         }
 
         .link-card:active {
-            transform: translateY(0);
+            transform: translateY(0) scale(0.988);
         }
 
         .link-card:focus-visible {
@@ -426,7 +545,7 @@
             justify-content: center;
             flex-shrink: 0;
             color: var(--accent-primary);
-            transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+            transition: transform 0.16s ease;
         }
 
         .link-card:hover .link-icon-box {
@@ -442,6 +561,16 @@
         }
 
         /* Per-link subtle accent personality on hover */
+        .link-card[data-channel="github"]:hover .link-icon-box {
+            background-color: var(--accent-ink);
+            border-color: var(--accent-ink);
+            color: var(--bg-card);
+        }
+        .link-card[data-channel="github"]:hover {
+            border-color: var(--accent-ink);
+            box-shadow: 0 4px 0 0 var(--accent-ink);
+        }
+
         .link-card[data-channel="lastfm"]:hover .link-icon-box {
             background-color: var(--accent-terracotta);
             border-color: var(--accent-terracotta);
@@ -494,8 +623,7 @@
             align-items: center;
             justify-content: center;
             color: var(--text-muted);
-            font-family: var(--font-mono);
-            transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+            transition: transform 0.16s ease;
         }
 
         .link-card:hover .link-arrow {
@@ -510,12 +638,13 @@
 
         /* Bottom Spec Plate Footer */
         .chassis-footer {
-            margin-top: 1.65rem;
-            padding-top: 1rem;
+            margin-top: 1.55rem;
+            padding-top: 0.95rem;
             border-top: 1px solid var(--border-hairline);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 0.75rem;
             font-family: var(--font-mono);
             font-size: 0.68rem;
             color: var(--text-muted);
@@ -528,6 +657,54 @@
             gap: 0.45rem;
         }
 
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .share-btn {
+            appearance: none;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 0.28rem 0.55rem;
+            min-height: 28px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.12s ease;
+        }
+
+        .share-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-primary);
+        }
+
+        .share-btn:active {
+            transform: scale(0.96);
+        }
+
+        .share-btn:focus-visible {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 2px;
+        }
+
+        .share-btn svg {
+            width: 12px;
+            height: 12px;
+            flex-shrink: 0;
+        }
+
         .spec-dot {
             width: 6px;
             height: 6px;
@@ -536,9 +713,20 @@
             display: inline-block;
         }
 
+        @media (pointer: coarse) {
+            .theme-switch,
+            .share-btn {
+                min-height: 34px;
+                padding: 0.35rem 0.65rem;
+            }
+        }
+
         @media (max-width: 480px) {
             body {
                 padding: 0.75rem 0.5rem;
+                justify-content: flex-start;
+                padding-top: max(0.75rem, env(safe-area-inset-top));
+                padding-bottom: max(1rem, env(safe-area-inset-bottom));
             }
             .telemetry-bar {
                 padding: 0.65rem 0.9rem;
@@ -547,7 +735,6 @@
                 font-size: 0.66rem;
             }
             .theme-switch {
-                padding: 0.25rem 0.45rem;
                 font-size: 0.64rem;
             }
             .chassis-body {
@@ -570,6 +757,18 @@
             .bio-copy {
                 font-size: 0.9rem;
             }
+            .link-card {
+                padding: 0.85rem 0.9rem;
+                gap: 0.75rem;
+            }
+            .link-card-left {
+                gap: 0.75rem;
+            }
+            .link-subtitle {
+                white-space: normal;
+                line-height: 1.35;
+                font-size: 0.76rem;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -588,13 +787,13 @@
                 <span class="telemetry-marker" aria-hidden="true"></span>
                 <span class="telemetry-quote"><em>Welcome to the layer cake, son</em></span>
             </div>
-            <button type="button" class="theme-switch" id="theme-toggle" aria-label="Toggle color theme">
+            <button type="button" class="theme-switch" id="theme-toggle" aria-label="Switch to dark theme">
                 <!-- Moon icon (shown in light mode, inviting user to switch to dark) -->
                 <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
                 <!-- Sun icon (shown in dark mode, inviting user to switch to light) -->
-                <svg id="theme-icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>
                     <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -618,24 +817,33 @@
                         src="https://0.gravatar.com/avatar/ef48a6fb75f05aeb8b3b414408a5cde7c616324c2dcf5b2f2b37e2cb375dd282?s=256" 
                         alt="Michael Gnagy" 
                         class="avatar-img"
+                        width="78"
+                        height="78"
+                        decoding="async"
                         onerror="this.onerror=null;this.src='apple-touch-icon.png';"
                     >
                 </div>
                 <div class="profile-titles">
                     <h1 class="profile-name">Michael Gnagy</h1>
                     <div class="profile-handle-row">
-                        <span class="profile-handle">@mikegofficial</span>
+                        <button type="button" class="profile-handle-btn" id="copy-handle" aria-label="Copy handle @mikegofficial">
+                            <span id="handle-text">@mikegofficial</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
                         <span class="profile-role-tag">GOOGLE PM</span>
                     </div>
                 </div>
             </section>
 
-            <!-- Bio Card with Interactive Micro-Notes -->
+            <!-- Bio Card with Interactive Micro-Notes (hover, focus & tap) -->
             <section class="bio-box" aria-label="About Michael">
                 <p id="bio-text" class="bio-copy">
-                    My journey to becoming a <span class="bio-token" data-note="Building products at Google in Austin, TX">Product Manager at Google</span> in Austin, TX, began with <span class="bio-token" data-note="Bootstrapped from scratch → acquired by Google in 2019">bootstrapping my own company</span>, which was acquired by Google in 2019. Now, when I'm not building products, you can find me on the <span class="bio-token" data-note="Kitchen line dinks & DUPR matches">pickleball court</span>, <span class="bio-token" data-note="Flying above the water on Lake Travis">efoiling on Lake Travis</span>, putzing around in my <span class="bio-token" data-note="Syncro 4WD · Factory lifted Mk2 classic">1992 golf country</span> or spending quality time with my wife and our dog, <span class="bio-token" data-note="Who will cut our hair when we're gone?">Jellybones</span>.
+                    My journey to becoming a <button type="button" class="bio-token" aria-pressed="false" data-note="Building products at Google in Austin, TX">Product Manager at Google</button> in Austin, TX, began with <button type="button" class="bio-token" aria-pressed="false" data-note="Bootstrapped from scratch → acquired by Google in 2019">bootstrapping my own company</button>, which was acquired by Google in 2019. Now, when I'm not building products, you can find me on the <button type="button" class="bio-token" aria-pressed="false" data-note="Kitchen line dinks &amp; DUPR matches">pickleball court</button>, <button type="button" class="bio-token" aria-pressed="false" data-note="Flying above the water on Lake Travis">efoiling on Lake Travis</button>, putzing around in my <button type="button" class="bio-token" aria-pressed="false" data-note="Syncro 4WD · Factory lifted Mk2 classic">1992 golf country</button> or spending quality time with my wife and our dog, <button type="button" class="bio-token" aria-pressed="false" data-note="Who will cut our hair when we're gone?">Jellybones</button>.
                 </p>
-                <div class="field-readout" aria-live="polite">
+                <div class="field-readout" id="field-readout" aria-live="polite" aria-atomic="true">
                     <span id="readout-text">SPEC: MK2 SYNCRO // LAKE TRAVIS // ATX</span>
                 </div>
             </section>
@@ -643,132 +851,167 @@
             <!-- Subtle Divider -->
             <hr class="section-divider" aria-hidden="true">
 
-            <nav class="links-list" aria-label="Social and profile links">
-                <!-- Link 1: LinkedIn -->
-                <a id="link-linkedin" href="https://linkedin.com/in/mikegofficial" data-channel="linkedin" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <div class="link-card-left">
-                        <div class="link-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                                <rect x="2" y="9" width="4" height="12"></rect>
-                                <circle cx="4" cy="4" r="2"></circle>
-                            </svg>
-                        </div>
-                        <div class="link-meta">
-                            <span class="link-title">LinkedIn</span>
-                            <span class="link-subtitle">Product, founder journey &amp; network</span>
-                        </div>
-                    </div>
-                    <span class="link-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </span>
-                </a>
+            <nav aria-label="Social and profile links">
+                <ul class="links-list">
+                    <!-- Link 1: LinkedIn -->
+                    <li>
+                        <a id="link-linkedin" href="https://linkedin.com/in/mikegofficial" data-channel="linkedin" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                        <rect x="2" y="9" width="4" height="12"></rect>
+                                        <circle cx="4" cy="4" r="2"></circle>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Product, founder journey &amp; network</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
 
-                <!-- Link 2: Last.fm -->
-                <a id="link-lastfm" href="https://www.last.fm/user/mikegofficial/listening-report" data-channel="lastfm" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <div class="link-card-left">
-                        <div class="link-icon-box" aria-hidden="true">
-                            <!-- Custom Vinyl / Audio Scrobble Icon -->
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="9"></circle>
-                                <circle cx="12" cy="12" r="2.5"></circle>
-                                <path d="M14.5 9.5c1.2 1.2 1.2 3.8 0 5"></path>
-                                <path d="M16.8 7.2c2.5 2.5 2.5 7.1 0 9.6"></path>
-                            </svg>
-                        </div>
-                        <div class="link-meta">
-                            <span class="link-title">Last.fm</span>
-                            <span class="link-subtitle">Listening report, scrobbles &amp; heavy rotation</span>
-                        </div>
-                    </div>
-                    <span class="link-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </span>
-                </a>
+                    <!-- Link 2: GitHub -->
+                    <li>
+                        <a id="link-github" href="https://github.com/mikegofficial" data-channel="github" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">GitHub<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Side projects, open source &amp; code</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
 
-                <!-- Link 3: Reddit -->
-                <a id="link-reddit" href="https://reddit.com/user/mikeg-official" data-channel="reddit" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <div class="link-card-left">
-                        <div class="link-icon-box" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="13" r="7"></circle>
-                                <circle cx="9.5" cy="12" r="1" fill="currentColor"></circle>
-                                <circle cx="14.5" cy="12" r="1" fill="currentColor"></circle>
-                                <path d="M9.5 15.5c1.3 1 3.7 1 5 0"></path>
-                                <path d="M12 6l2-3 3 1"></path>
-                                <circle cx="18" cy="4" r="1.2"></circle>
-                                <path d="M5 11.5a2 2 0 1 0 0 3"></path>
-                                <path d="M19 11.5a2 2 0 1 1 0 3"></path>
-                            </svg>
-                        </div>
-                        <div class="link-meta">
-                            <span class="link-title">Reddit</span>
-                            <span class="link-subtitle">Community threads, projects &amp; rabbit holes</span>
-                        </div>
-                    </div>
-                    <span class="link-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </span>
-                </a>
+                    <!-- Link 3: Last.fm -->
+                    <li>
+                        <a id="link-lastfm" href="https://www.last.fm/user/mikegofficial/listening-report" data-channel="lastfm" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <!-- Custom Vinyl / Audio Scrobble Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9"></circle>
+                                        <circle cx="12" cy="12" r="2.5"></circle>
+                                        <path d="M14.5 9.5c1.2 1.2 1.2 3.8 0 5"></path>
+                                        <path d="M16.8 7.2c2.5 2.5 2.5 7.1 0 9.6"></path>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">Last.fm<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Listening report, scrobbles &amp; heavy rotation</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
 
-                <!-- Link 4: DUPR -->
-                <a id="link-dupr" href="https://dashboard.dupr.com/dashboard/player/4488319430/profile" data-channel="dupr" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <div class="link-card-left">
-                        <div class="link-icon-box" aria-hidden="true">
-                            <!-- Custom Pickleball Paddle & Perforated Ball Icon -->
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="4" y="3" width="12" height="13" rx="5"></rect>
-                                <path d="M10 16v5"></path>
-                                <path d="M8.5 21h3"></path>
-                                <circle cx="18.5" cy="16.5" r="3"></circle>
-                                <circle cx="18.5" cy="16.5" r="0.5" fill="currentColor"></circle>
-                            </svg>
-                        </div>
-                        <div class="link-meta">
-                            <span class="link-title">DUPR</span>
-                            <span class="link-subtitle">Pickleball player rating &amp; match history</span>
-                        </div>
-                    </div>
-                    <span class="link-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </span>
-                </a>
+                    <!-- Link 4: Reddit -->
+                    <li>
+                        <a id="link-reddit" href="https://reddit.com/user/mikeg-official" data-channel="reddit" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="13" r="7"></circle>
+                                        <circle cx="9.5" cy="12" r="1" fill="currentColor"></circle>
+                                        <circle cx="14.5" cy="12" r="1" fill="currentColor"></circle>
+                                        <path d="M9.5 15.5c1.3 1 3.7 1 5 0"></path>
+                                        <path d="M12 6l2-3 3 1"></path>
+                                        <circle cx="18" cy="4" r="1.2"></circle>
+                                        <path d="M5 11.5a2 2 0 1 0 0 3"></path>
+                                        <path d="M19 11.5a2 2 0 1 1 0 3"></path>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">Reddit<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Community threads, projects &amp; rabbit holes</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
 
-                <!-- Link 5: Fish Shop -->
-                <a id="link-fishshop" href="https://share.google/2MYNl3jvFRSWy8jvW" data-channel="fishshop" class="link-card" target="_blank" rel="noopener noreferrer">
-                    <div class="link-card-left">
-                        <div class="link-icon-box" aria-hidden="true">
-                            <!-- Custom Fish Icon -->
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M6.5 12c2.5-4.5 7.5-5.5 12.5-2.5-1.5 1.8-1.5 3.2 0 5-5 3-10 2-12.5-2.5z"></path>
-                                <path d="M6.5 12L3 9v6l3.5-3z"></path>
-                                <circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"></circle>
-                            </svg>
-                        </div>
-                        <div class="link-meta">
-                            <span class="link-title">Fish Shop</span>
-                            <span class="link-subtitle">Local restaurant — pull up a chair</span>
-                        </div>
-                    </div>
-                    <span class="link-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="7" y1="17" x2="17" y2="7"></line>
-                            <polyline points="7 7 17 7 17 17"></polyline>
-                        </svg>
-                    </span>
-                </a>
+                    <!-- Link 5: DUPR -->
+                    <li>
+                        <a id="link-dupr" href="https://dashboard.dupr.com/dashboard/player/4488319430/profile" data-channel="dupr" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <!-- Custom Pickleball Paddle & Perforated Ball Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="3" width="12" height="13" rx="5"></rect>
+                                        <path d="M10 16v5"></path>
+                                        <path d="M8.5 21h3"></path>
+                                        <circle cx="18.5" cy="16.5" r="3"></circle>
+                                        <circle cx="18.5" cy="16.5" r="0.5" fill="currentColor"></circle>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">DUPR<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Pickleball player rating &amp; match history</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- Link 6: Fish Shop -->
+                    <li>
+                        <a id="link-fishshop" href="https://share.google/2MYNl3jvFRSWy8jvW" data-channel="fishshop" class="link-card" target="_blank" rel="noopener noreferrer">
+                            <div class="link-card-left">
+                                <div class="link-icon-box" aria-hidden="true">
+                                    <!-- Custom Fish Icon -->
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6.5 12c2.5-4.5 7.5-5.5 12.5-2.5-1.5 1.8-1.5 3.2 0 5-5 3-10 2-12.5-2.5z"></path>
+                                        <path d="M6.5 12L3 9v6l3.5-3z"></path>
+                                        <circle cx="15.5" cy="11.5" r="0.8" fill="currentColor"></circle>
+                                    </svg>
+                                </div>
+                                <div class="link-meta">
+                                    <span class="link-title">Fish Shop<span class="visually-hidden"> (opens in new tab)</span></span>
+                                    <span class="link-subtitle">Local restaurant — pull up a chair</span>
+                                </div>
+                            </div>
+                            <span class="link-arrow" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </nav>
 
             <!-- Footer Spec Bar -->
@@ -777,7 +1020,19 @@
                     <span class="spec-dot" aria-hidden="true"></span>
                     <span>mikegofficial.xyz</span>
                 </div>
-                <span>78702</span>
+                <div class="footer-right">
+                    <span>78702</span>
+                    <button type="button" class="share-btn" id="share-btn" aria-label="Share or copy link to mikegofficial.xyz">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"></circle>
+                            <circle cx="6" cy="12" r="3"></circle>
+                            <circle cx="18" cy="19" r="3"></circle>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                        </svg>
+                        <span id="share-label">SHARE</span>
+                    </button>
+                </div>
             </footer>
         </div>
     </main>
@@ -785,48 +1040,88 @@
     <script>
         (function () {
             const root = document.documentElement;
+            const metaScheme = document.querySelector('meta[name="color-scheme"]');
+            const metaThemeColor = document.querySelector('meta[name="theme-color"]');
             const toggleBtn = document.getElementById('theme-toggle');
             const themeLabel = document.getElementById('theme-label');
-            const iconMoon = document.getElementById('theme-icon-moon');
-            const iconSun = document.getElementById('theme-icon-sun');
+            const readoutBox = document.getElementById('field-readout');
             const readoutText = document.getElementById('readout-text');
             const defaultReadout = 'SPEC: MK2 SYNCRO // LAKE TRAVIS // ATX';
+            const copyHandleBtn = document.getElementById('copy-handle');
+            const handleText = document.getElementById('handle-text');
+            const shareBtn = document.getElementById('share-btn');
+            const shareLabel = document.getElementById('share-label');
 
-            // Respect saved preference or system dark mode preference
-            const savedTheme = localStorage.getItem('mkg-theme');
-            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+            function getSystemTheme() {
+                return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
 
-            function applyTheme(theme) {
-                root.setAttribute('data-theme', theme);
-                const isDark = theme === 'dark';
-                themeLabel.textContent = isDark ? 'LIGHT' : 'DARK';
-                if (iconMoon && iconSun) {
-                    iconMoon.style.display = isDark ? 'none' : 'block';
-                    iconSun.style.display = isDark ? 'block' : 'none';
+            function getSavedTheme() {
+                try {
+                    const value = localStorage.getItem('mkg-theme');
+                    return value === 'light' || value === 'dark' ? value : null;
+                } catch (e) {
+                    return null;
                 }
             }
 
-            // Live listener if the user changes system theme while page is open (unless manually overridden)
+            function applyTheme(storedOverride) {
+                const resolved = storedOverride || getSystemTheme();
+                const isDark = resolved === 'dark';
+                root.setAttribute('data-theme', resolved);
+                if (metaScheme) {
+                    metaScheme.content = storedOverride || 'light dark';
+                }
+                if (metaThemeColor) {
+                    metaThemeColor.content = isDark ? '#131b1a' : '#f2ede3';
+                }
+                if (themeLabel) {
+                    themeLabel.textContent = isDark ? 'LIGHT' : 'DARK';
+                }
+                if (toggleBtn) {
+                    toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+                }
+            }
+
+            // Initialize toggle button labels accurately
+            applyTheme(getSavedTheme());
+
+            // Live listener when system theme changes (only updates rendered scheme if following system)
             if (window.matchMedia) {
-                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-                    if (!localStorage.getItem('mkg-theme')) {
-                        applyTheme(e.matches ? 'dark' : 'light');
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
+                    if (!getSavedTheme()) {
+                        applyTheme(null);
                     }
                 });
             }
 
+            // Cross-tab sync
+            window.addEventListener('storage', function (e) {
+                if (e.key === 'mkg-theme') {
+                    applyTheme(e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null);
+                }
+            });
+
+            // Two-state toggle that reverts to system default when matching the current OS scheme
             toggleBtn.addEventListener('click', function () {
-                const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-                applyTheme(nextTheme);
+                const currentRendered = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                const target = currentRendered === 'dark' ? 'light' : 'dark';
+                const override = target === getSystemTheme() ? null : target;
+
                 try {
-                    localStorage.setItem('mkg-theme', nextTheme);
+                    if (override) {
+                        localStorage.setItem('mkg-theme', override);
+                    } else {
+                        localStorage.removeItem('mkg-theme');
+                    }
                 } catch (e) {}
+
+                applyTheme(override);
 
                 if (typeof gtag === 'function') {
                     gtag('event', 'toggle_theme', {
                         event_category: 'appearance',
-                        event_label: nextTheme
+                        event_label: target
                     });
                 }
             });
@@ -844,21 +1139,164 @@
                 });
             });
 
-            // Interactive field readout for bio highlights
-            const tokens = document.querySelectorAll('.bio-token');
+            // Helper for temporary readout message
+            let readoutTimer = null;
+            function showReadout(message, isActive, resetAfterMs) {
+                if (!readoutText || !readoutBox) return;
+                clearTimeout(readoutTimer);
+                readoutText.textContent = message;
+                readoutBox.classList.toggle('is-active', Boolean(isActive));
+                if (resetAfterMs) {
+                    readoutTimer = setTimeout(function () {
+                        restoreReadout();
+                    }, resetAfterMs);
+                }
+            }
+
+            // Interactive field readout for bio highlights (hover, focus & tap-to-pin)
+            const tokens = Array.from(document.querySelectorAll('.bio-token'));
+            let pinnedToken = null;
+
+            function restoreReadout() {
+                if (pinnedToken) {
+                    const note = pinnedToken.getAttribute('data-note');
+                    if (note) {
+                        readoutText.textContent = '→ ' + note.toUpperCase();
+                        readoutBox.classList.add('is-active');
+                        return;
+                    }
+                }
+                readoutText.textContent = defaultReadout;
+                readoutBox.classList.remove('is-active');
+            }
+
+            function setPinnedToken(token) {
+                if (pinnedToken && pinnedToken !== token) {
+                    pinnedToken.setAttribute('aria-pressed', 'false');
+                }
+                if (token && token !== pinnedToken) {
+                    pinnedToken = token;
+                    pinnedToken.setAttribute('aria-pressed', 'true');
+                } else {
+                    if (pinnedToken) pinnedToken.setAttribute('aria-pressed', 'false');
+                    pinnedToken = null;
+                }
+                restoreReadout();
+            }
+
             tokens.forEach(function (token) {
                 token.addEventListener('mouseenter', function () {
                     const note = token.getAttribute('data-note');
-                    if (note && readoutText) {
-                        readoutText.textContent = '→ ' + note.toUpperCase();
-                    }
+                    if (note) showReadout('→ ' + note.toUpperCase(), true);
                 });
                 token.addEventListener('mouseleave', function () {
-                    if (readoutText) {
-                        readoutText.textContent = defaultReadout;
+                    restoreReadout();
+                });
+                token.addEventListener('focus', function () {
+                    const note = token.getAttribute('data-note');
+                    if (note) showReadout('→ ' + note.toUpperCase(), true);
+                });
+                token.addEventListener('blur', function () {
+                    restoreReadout();
+                });
+                token.addEventListener('click', function () {
+                    const isPinning = token !== pinnedToken;
+                    setPinnedToken(token);
+                    if (isPinning && typeof gtag === 'function') {
+                        gtag('event', 'bio_token_tap', {
+                            event_category: 'engagement',
+                            event_label: token.textContent.trim()
+                        });
                     }
                 });
             });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && pinnedToken) {
+                    setPinnedToken(null);
+                }
+            });
+
+            // Clipboard helper with graceful fallback
+            function copyText(text) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    return navigator.clipboard.writeText(text);
+                }
+                return new Promise(function (resolve, reject) {
+                    try {
+                        const textarea = document.createElement('textarea');
+                        textarea.value = text;
+                        textarea.style.position = 'fixed';
+                        textarea.style.opacity = '0';
+                        document.body.appendChild(textarea);
+                        textarea.select();
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(textarea);
+                        ok ? resolve() : reject(new Error('Copy failed'));
+                    } catch (err) {
+                        reject(err);
+                    }
+                });
+            }
+
+            // One-tap copy handle
+            let handleTimer = null;
+            if (copyHandleBtn && handleText) {
+                copyHandleBtn.addEventListener('click', function () {
+                    copyText('@mikegofficial').then(function () {
+                        clearTimeout(handleTimer);
+                        copyHandleBtn.classList.add('is-copied');
+                        handleText.textContent = 'COPIED!';
+                        showReadout('→ COPIED @MIKEGOFFICIAL TO CLIPBOARD', true, 1800);
+                        handleTimer = setTimeout(function () {
+                            copyHandleBtn.classList.remove('is-copied');
+                            handleText.textContent = '@mikegofficial';
+                        }, 1800);
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'copy_handle', {
+                                event_category: 'engagement',
+                                event_label: '@mikegofficial'
+                            });
+                        }
+                    }).catch(function () {});
+                });
+            }
+
+            // Share / copy page URL
+            let shareTimer = null;
+            if (shareBtn && shareLabel) {
+                shareBtn.addEventListener('click', function () {
+                    const shareUrl = 'https://mikegofficial.xyz';
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'Michael Gnagy — @mikegofficial',
+                            url: shareUrl
+                        }).then(function () {
+                            if (typeof gtag === 'function') {
+                                gtag('event', 'share_page', {
+                                    event_category: 'engagement',
+                                    method: 'native'
+                                });
+                            }
+                        }).catch(function () {});
+                        return;
+                    }
+                    copyText(shareUrl).then(function () {
+                        clearTimeout(shareTimer);
+                        shareLabel.textContent = 'COPIED';
+                        showReadout('→ COPIED MIKEGOFFICIAL.XYZ TO CLIPBOARD', true, 1800);
+                        shareTimer = setTimeout(function () {
+                            shareLabel.textContent = 'SHARE';
+                        }, 1800);
+                        if (typeof gtag === 'function') {
+                            gtag('event', 'share_page', {
+                                event_category: 'engagement',
+                                method: 'clipboard'
+                            });
+                        }
+                    }).catch(function () {});
+                });
+            }
         })();
     </script>
 </body>
