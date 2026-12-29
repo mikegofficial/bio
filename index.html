@@ -765,9 +765,10 @@
                 gap: 0.75rem;
             }
             .link-subtitle {
-                white-space: normal;
-                line-height: 1.35;
-                font-size: 0.76rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-size: 0.77rem;
             }
         }
 
@@ -841,7 +842,7 @@
             <!-- Bio Card with Interactive Micro-Notes (hover, focus & tap) -->
             <section class="bio-box" aria-label="About Michael">
                 <p id="bio-text" class="bio-copy">
-                    My journey to becoming a <button type="button" class="bio-token" aria-pressed="false" data-note="Building products at Google in Austin, TX">Product Manager at Google</button> in Austin, TX, began with <button type="button" class="bio-token" aria-pressed="false" data-note="Bootstrapped from scratch → acquired by Google in 2019">bootstrapping my own company</button>, which was acquired by Google in 2019. Now, when I'm not building products, you can find me on the <button type="button" class="bio-token" aria-pressed="false" data-note="Kitchen line dinks &amp; DUPR matches">pickleball court</button>, <button type="button" class="bio-token" aria-pressed="false" data-note="Flying above the water on Lake Travis">efoiling on Lake Travis</button>, putzing around in my <button type="button" class="bio-token" aria-pressed="false" data-note="Syncro 4WD · Factory lifted Mk2 classic">1992 golf country</button> or spending quality time with my wife and our dog, <button type="button" class="bio-token" aria-pressed="false" data-note="Who will cut our hair when we're gone?">Jellybones</button>.
+                    <button type="button" class="bio-token" aria-pressed="false" data-note="Building products at Google in Austin, TX">Google PM</button> in Austin, TX. Bootstrapped my own <button type="button" class="bio-token" aria-pressed="false" data-note="Bootstrapped from scratch → acquired by Google in 2019">startup</button> (acquired by Google in 2019). Off the clock: <button type="button" class="bio-token" aria-pressed="false" data-note="Kitchen line dinks &amp; DUPR matches">pickleball</button>, <button type="button" class="bio-token" aria-pressed="false" data-note="Flying above the water on Lake Travis">efoiling Lake Travis</button>, my <button type="button" class="bio-token" aria-pressed="false" data-note="Syncro 4WD · Factory lifted Mk2 classic">1992 Golf Country</button>, and hanging with my wife and our dog, <button type="button" class="bio-token" aria-pressed="false" data-note="Who will cut our hair when we're gone?">Jellybones</button>.
                 </p>
                 <div class="field-readout" id="field-readout" aria-live="polite" aria-atomic="true">
                     <span id="readout-text">SPEC: MK2 SYNCRO // LAKE TRAVIS // ATX</span>
@@ -866,7 +867,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Product, founder journey &amp; network</span>
+                                    <span class="link-subtitle">Founder journey &amp; product</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
@@ -889,7 +890,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">GitHub<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Side projects, open source &amp; code</span>
+                                    <span class="link-subtitle">Open source, apps &amp; code</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
@@ -916,7 +917,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">Last.fm<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Listening report, scrobbles &amp; heavy rotation</span>
+                                    <span class="link-subtitle">Scrobbles &amp; heavy rotation</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
@@ -946,7 +947,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">Reddit<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Community threads, projects &amp; rabbit holes</span>
+                                    <span class="link-subtitle">Threads &amp; rabbit holes</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
@@ -974,7 +975,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">DUPR<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Pickleball player rating &amp; match history</span>
+                                    <span class="link-subtitle">Pickleball rating &amp; matches</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
@@ -1000,7 +1001,7 @@
                                 </div>
                                 <div class="link-meta">
                                     <span class="link-title">Fish Shop<span class="visually-hidden"> (opens in new tab)</span></span>
-                                    <span class="link-subtitle">Local restaurant — pull up a chair</span>
+                                    <span class="link-subtitle">Local spot · pull up a chair</span>
                                 </div>
                             </div>
                             <span class="link-arrow" aria-hidden="true">
